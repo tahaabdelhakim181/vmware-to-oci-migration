@@ -1,28 +1,32 @@
-# VMware to Oracle Cloud Infrastructure Migration
+# VMware to OCI Migration
 
-## Project overview
-Enterprise infrastructure migration project.
+**Technology stack:** VMware · Ubuntu · PostgreSQL · OCI
 
-Rehost a two-tier Ubuntu application while preserving service dependencies and database integrity.
-
-## Logical architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-  VMware --> VMDK --> ObjectStorage
-  ObjectStorage -. pending import .-> OCICompute
+ A["Source VM"] --> B["VMDK"]
+ B --> C["Object Storage"]
+ C -.->|Pending quota| D["Custom image"]
 ```
 
-*Reconstructed logical diagram based on the project report; not a physical network inventory.*
-
 ## Implementation
-The source application used Nginx, Gunicorn and Flask with a separate PostgreSQL VM. The database was prepared first: x86_64, DHCP, VirtIO, serial console, Oracle cloud-init datasource and database backup checks. A powered-off disk was converted into a single VMDK, SHA-256 checked and uploaded to private Object Storage.
+- Validate source application and database.
+- Prepare x86_64 guest with DHCP, VirtIO, serial console and Oracle cloud-init datasource.
+- Power off and convert database disk, calculate SHA-256 and upload to private Object Storage.
+- Pending: resolve image quota, import and launch database, validate PostgreSQL, migrate application and attach load balancer.
 
-## Troubleshooting and limitations
-PostgreSQL listening and schema privileges, Gunicorn service paths, Nginx reverse proxy and DHCP changes were addressed. OCI Arm capacity issues affected a test instance; the migrated x86 guest requires a compatible x86 shape.
+## Results
+- Source health, database connectivity and upload verified.
+- Custom-image quota blocked import; final cutover pending.
 
-## Results and project status
-Source health and database connectivity, disk preparation and upload were validated. Custom-image-count quota blocked image import. Database launch, application migration and final cutover remain pending at report submission.
+## Documentation
+- [docs/implementation.md](docs/implementation.md)
+- [docs/validation.md](docs/validation.md)
+- [docs/troubleshooting.md](docs/troubleshooting.md)
+- [docs/security.md](docs/security.md)
+- [examples/README.md](examples/README.md)
+- [architecture/README.md](architecture/README.md)
 
-## Documentation scope
-This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
+Original enterprise files are not distributed. Examples are illustrative.
