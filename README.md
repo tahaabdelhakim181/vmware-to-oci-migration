@@ -2,6 +2,8 @@
 
 **Technology stack:** VMware · Ubuntu · PostgreSQL · OCI
 
+![VMware](https://img.shields.io/badge/VMware-334155?style=flat-square) ![Ubuntu](https://img.shields.io/badge/Ubuntu-334155?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-334155?style=flat-square) ![OCI](https://img.shields.io/badge/OCI-334155?style=flat-square)
+
 ## Architecture
 
 ```mermaid
