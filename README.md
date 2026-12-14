@@ -1,7 +1,7 @@
 # VMware to Oracle Cloud Infrastructure Migration
 
 ## Project overview
-2025–2026 concurrent internship, eight months.
+Enterprise infrastructure migration project.
 
 Rehost a two-tier Ubuntu application while preserving service dependencies and database integrity.
 
@@ -24,5 +24,5 @@ PostgreSQL listening and schema privileges, Gunicorn service paths, Nginx revers
 ## Results and project status
 Source health and database connectivity, disk preparation and upload were validated. Custom-image-count quota blocked image import. Database launch, application migration and final cutover remain pending at report submission.
 
-## Source and attribution
-Internship report, sections 1.2, 5.4–5.5 and 6.1–6.2. This documentation summarizes original project work. Full reports, credentials and sensitive infrastructure identifiers are intentionally excluded.
+## Documentation scope
+This portfolio summarizes project work from technical reports. Original enterprise configurations, source files and environment access are unavailable for publication. No proprietary materials or personal identifiers are included. Reconstructed diagrams are illustrative.
