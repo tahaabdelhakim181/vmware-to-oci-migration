@@ -40,3 +40,7 @@ Original enterprise files are not distributed. Examples are illustrative.
 - [Object Storage upload](examples/upload-image.sh): authenticated OCI CLI, private bucket required.
 
 Power off the source before disk conversion. Use a supported VMware conversion workflow; verify boot compatibility and backups. Custom-image import and instance launch remain manual, quota-dependent steps. These utilities are reconstructed examples, not original scripts or tested migration automation.
+
+## Migration workflow
+
+[Migration scripts and execution sequence](scripts/README.md)
