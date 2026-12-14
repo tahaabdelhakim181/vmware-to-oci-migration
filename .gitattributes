@@ -1,0 +1,2 @@
+# Include independently developed technical reference files in language statistics.
+examples/verify_image.py linguist-documentation=false linguist-vendored=false linguist-generated=false linguist-detectable=true
