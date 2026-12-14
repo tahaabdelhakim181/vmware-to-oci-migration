@@ -32,3 +32,12 @@ flowchart LR
 - [architecture/README.md](architecture/README.md)
 
 Original enterprise files are not distributed. Examples are illustrative.
+
+
+## Reference migration toolkit
+
+- [Guest preflight](examples/guest-preflight.sh): read-only Ubuntu checks.
+- [Image integrity](examples/verify_image.py): SHA-256 calculation and comparison.
+- [Object Storage upload](examples/upload-image.sh): authenticated OCI CLI, private bucket required.
+
+Power off the source before disk conversion. Use a supported VMware conversion workflow; verify boot compatibility and backups. Custom-image import and instance launch remain manual, quota-dependent steps. These utilities are reconstructed examples, not original scripts or tested migration automation.
